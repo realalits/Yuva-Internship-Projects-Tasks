@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An accessible blog and information portal demonstrating WCAG 2.1 AA best practices." />
+  <title>Accessible Blog Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link: first focusable element -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header / Banner -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Accessible Blog Portal home">
+        <span aria-hidden="true">♿</span> AccessiBlog
+      </a>
+
+      <!-- Mobile menu toggle -->
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="Open navigation menu"
+      >
+        <span class="hamburger" aria-hidden="true"></span>
+        <span class="hamburger" aria-hidden="true"></span>
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+
+      <!-- Primary navigation -->
+      <nav id="primaryNav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#main-content" aria-current="page">Home</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#topics">Topics</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main landmark -->
+  <main id="main-content" class="container" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Building a Web for Everyone</h1>
+      <p>
+        A demonstration blog and information portal rebuilt with semantic HTML,
+        ARIA roles, keyboard navigation, and WCAG 2.1 AA contrast.
+      </p>
+    </section>
+
+    <!-- Articles section -->
+    <section id="articles" aria-labelledby="articles-title">
+      <h2 id="articles-title">Latest Articles</h2>
+
+      <div class="card-grid">
+        <article class="card" aria-labelledby="art1-title">
+          <h3 id="art1-title"><a href="#">Semantic HTML: The Foundation</a></h3>
+          <p class="meta">
+            <time datetime="2025-01-14">14 Jan 2025</time> ·
+            <span>5 min read</span>
+          </p>
+          <p>Why landmark regions and heading order matter for screen readers.</p>
+          <a class="read-more" href="#" aria-label="Read more: Semantic HTML: The Foundation">
+            Read more <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="card" aria-labelledby="art2-title">
+          <h3 id="art2-title"><a href="#">ARIA Without the Anti-Patterns</a></h3>
+          <p class="meta">
+            <time datetime="2025-01-10">10 Jan 2025</time> ·
+            <span>7 min read</span>
+          </p>
+          <p>When to use ARIA roles and when native HTML already does the job.</p>
+          <a class="read-more" href="#" aria-label="Read more: ARIA Without the Anti-Patterns">
+            Read more <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="card" aria-labelledby="art3-title">
+          <h3 id="art3-title"><a href="#">Focus States That Users Can See</a></h3>
+          <p class="meta">
+            <time datetime="2025-01-05">05 Jan 2025</time> ·
+            <span>4 min read</span>
+          </p>
+          <p>Designing visible, high-contrast focus indicators for every control.</p>
+          <a class="read-more" href="#" aria-label="Read more: Focus States That Users Can See">
+            Read more <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Topics -->
+    <section id="topics" aria-labelledby="topics-title">
+      <h2 id="topics-title">Browse Topics</h2>
+      <ul class="topic-list" role="list">
+        <li><a href="#">WCAG 2.1</a></li>
+        <li><a href="#">Screen Readers</a></li>
+        <li><a href="#">Keyboard Navigation</a></li>
+        <li><a href="#">Color Contrast</a></li>
+        <li><a href="#">ARIA Landmarks</a></li>
+      </ul>
+    </section>
+
+    <!-- Newsletter form -->
+    <section id="newsletter" aria-labelledby="newsletter-title">
+      <h2 id="newsletter-title">Newsletter</h2>
+      <form id="newsletterForm" novalidate>
+        <div class="form-field">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-required="true"
+            aria-describedby="emailHelp"
+          />
+          <p id="emailHelp" class="help-text">We never share your email.</p>
+        </div>
+
+        <button type="submit">Subscribe</button>
+
+        <!-- Live region for status messages -->
+        <p id="formStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>
+        AccessiBlog is a fictional information portal used to demonstrate
+        WCAG 2.1 AA conformance for the Week 3 accessibility task.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>© 2025 AccessiBlog. Built for everyone.</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Accessibility Statement</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

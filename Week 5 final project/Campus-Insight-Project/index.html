@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Insights – Student Performance Dashboard</title>
+  <meta name="description" content="An accessible, responsive dashboard showing student scores, attendance and grade distribution with filtering, sorting and CSV export.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer = download in parallel, run after the HTML is parsed (does not block first paint) -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div>
+      <h1>Campus Insights</h1>
+      <p class="tagline">Student performance dashboard &middot; Academic year <span id="year">2025-26</span></p>
+    </div>
+    <button id="theme-toggle" class="btn btn-ghost" type="button" aria-pressed="false">
+      <span aria-hidden="true" id="theme-icon">🌙</span>
+      <span id="theme-label">Dark mode</span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- Live region: screen readers hear updates here after every filter change -->
+    <p id="status" class="status" role="status" aria-live="polite">Loading data…</p>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <!-- FILTERS -->
+    <section class="card filters" aria-labelledby="filters-title">
+      <h2 id="filters-title">Filters</h2>
+      <div class="filter-grid">
+        <div class="field">
+          <label for="search">Search name or ID</label>
+          <input id="search" type="search" placeholder="e.g. Priya or S105" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="dept">Department</label>
+          <select id="dept"><option value="all">All departments</option></select>
+        </div>
+        <div class="field">
+          <label for="semester">Semester</label>
+          <select id="semester"><option value="all">All semesters</option></select>
+        </div>
+        <div class="field field-btn">
+          <button id="reset" class="btn" type="button">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI CARDS -->
+    <section aria-labelledby="kpi-title">
+      <h2 id="kpi-title" class="visually-hidden">Key figures</h2>
+      <dl class="kpis">
+        <div class="card kpi"><dt>Students</dt><dd id="kpi-count">–</dd></div>
+        <div class="card kpi"><dt>Average score</dt><dd id="kpi-score">–</dd></div>
+        <div class="card kpi"><dt>Average attendance</dt><dd id="kpi-att">–</dd></div>
+        <div class="card kpi"><dt>Pass rate</dt><dd id="kpi-pass">–</dd></div>
+        <div class="card kpi"><dt>Top performer</dt><dd id="kpi-top" class="kpi-small">–</dd></div>
+      </dl>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="charts" aria-labelledby="charts-title">
+      <h2 id="charts-title" class="visually-hidden">Charts</h2>
+
+      <figure class="card chart" aria-labelledby="bar-title">
+        <figcaption>
+          <h3 id="bar-title">Average score by department</h3>
+          <p class="hint">Select a bar to filter the table by that department.</p>
+        </figcaption>
+        <div id="bar-chart" class="chart-box"></div>
+        <details class="chart-data">
+          <summary>View this chart as a table</summary>
+          <div id="bar-table"></div>
+        </details>
+      </figure>
+
+      <figure class="card chart" aria-labelledby="line-title">
+        <figcaption>
+          <h3 id="line-title">Monthly trend</h3>
+          <ul class="legend" aria-hidden="true">
+            <li><span class="swatch swatch-score"></span>Average score</li>
+            <li><span class="swatch swatch-att"></span>Average attendance (%)</li>
+          </ul>
+        </figcaption>
+        <div id="line-chart" class="chart-box"></div>
+        <details class="chart-data">
+          <summary>View this chart as a table</summary>
+          <div id="line-table"></div>
+        </details>
+      </figure>
+
+      <section class="card chart wide" aria-labelledby="grade-title">
+        <h3 id="grade-title">Grade distribution</h3>
+        <ul id="grade-list" class="grade-list"></ul>
+      </section>
+    </section>
+
+    <!-- DATA TABLE -->
+    <section class="card" aria-labelledby="table-title">
+      <div class="table-head">
+        <h2 id="table-title">Student records</h2>
+        <button id="export" class="btn" type="button">Download CSV</button>
+      </div>
+      <div class="table-wrap" role="region" aria-labelledby="table-title" tabindex="0">
+        <table id="table">
+          <caption class="visually-hidden">Student records. Use the column header buttons to sort.</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none"><button type="button" data-key="id">ID</button></th>
+              <th scope="col" aria-sort="none"><button type="button" data-key="name">Name</button></th>
+              <th scope="col" aria-sort="none"><button type="button" data-key="department">Department</button></th>
+              <th scope="col" aria-sort="none"><button type="button" data-key="semester">Sem</button></th>
+              <th scope="col" aria-sort="none"><button type="button" data-key="attendance">Attendance</button></th>
+              <th scope="col" aria-sort="descending"><button type="button" data-key="score">Score</button></th>
+              <th scope="col" aria-sort="none"><button type="button" data-key="grade">Grade</button></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <nav class="pager" aria-label="Table pagination">
+        <button id="prev" class="btn" type="button">Previous</button>
+        <span id="page-info" aria-live="polite">Page 1 of 1</span>
+        <button id="next" class="btn" type="button">Next</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Campus Insights &middot; Frontend mini project &middot; Sample data created for learning purposes.</p>
+  </footer>
+</body>
+</html>
