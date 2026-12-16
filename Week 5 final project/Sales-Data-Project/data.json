@@ -1,0 +1,170 @@
+{
+  "updatedAt": "2026-12-15",
+  "currency": "INR",
+  "summary": {
+    "totalRevenue": 1284500,
+    "totalOrders": 842,
+    "totalCustomers": 623,
+    "conversionRate": 4.8,
+    "revenueChange": 12.6,
+    "ordersChange": 8.2
+  },
+  "monthlyRevenue": [
+    {
+      "month": "Jul",
+      "revenue": 72000
+    },
+    {
+      "month": "Aug",
+      "revenue": 81000
+    },
+    {
+      "month": "Sep",
+      "revenue": 76000
+    },
+    {
+      "month": "Oct",
+      "revenue": 98000
+    },
+    {
+      "month": "Nov",
+      "revenue": 112000
+    },
+    {
+      "month": "Dec",
+      "revenue": 135000
+    }
+  ],
+  "categories": [
+    {
+      "name": "Electronics",
+      "share": 38,
+      "color": "#635bff"
+    },
+    {
+      "name": "Fashion",
+      "share": 27,
+      "color": "#20a58a"
+    },
+    {
+      "name": "Home",
+      "share": 20,
+      "color": "#f2a93b"
+    },
+    {
+      "name": "Books",
+      "share": 15,
+      "color": "#e4779b"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-1048",
+      "customer": "Aarav Mehta",
+      "product": "Wireless Headphones",
+      "category": "Electronics",
+      "date": "2026-12-15",
+      "amount": 4999,
+      "status": "Completed"
+    },
+    {
+      "id": "ORD-1047",
+      "customer": "Diya Sharma",
+      "product": "Running Shoes",
+      "category": "Fashion",
+      "date": "2026-12-14",
+      "amount": 3299,
+      "status": "Processing"
+    },
+    {
+      "id": "ORD-1046",
+      "customer": "Kabir Singh",
+      "product": "Desk Lamp",
+      "category": "Home",
+      "date": "2026-12-14",
+      "amount": 1899,
+      "status": "Completed"
+    },
+    {
+      "id": "ORD-1045",
+      "customer": "Ananya Rao",
+      "product": "JavaScript Handbook",
+      "category": "Books",
+      "date": "2026-12-13",
+      "amount": 799,
+      "status": "Pending"
+    },
+    {
+      "id": "ORD-1044",
+      "customer": "Vivaan Gupta",
+      "product": "Smart Watch",
+      "category": "Electronics",
+      "date": "2026-12-12",
+      "amount": 6499,
+      "status": "Completed"
+    },
+    {
+      "id": "ORD-1043",
+      "customer": "Ishita Verma",
+      "product": "Cotton Jacket",
+      "category": "Fashion",
+      "date": "2026-12-11",
+      "amount": 2799,
+      "status": "Cancelled"
+    },
+    {
+      "id": "ORD-1042",
+      "customer": "Reyansh Patel",
+      "product": "Coffee Table",
+      "category": "Home",
+      "date": "2026-12-10",
+      "amount": 8499,
+      "status": "Processing"
+    },
+    {
+      "id": "ORD-1041",
+      "customer": "Sara Khan",
+      "product": "Data Structures Guide",
+      "category": "Books",
+      "date": "2026-12-09",
+      "amount": 999,
+      "status": "Completed"
+    },
+    {
+      "id": "ORD-1040",
+      "customer": "Arjun Das",
+      "product": "Bluetooth Speaker",
+      "category": "Electronics",
+      "date": "2026-12-08",
+      "amount": 2499,
+      "status": "Pending"
+    },
+    {
+      "id": "ORD-1039",
+      "customer": "Myra Joshi",
+      "product": "Everyday Backpack",
+      "category": "Fashion",
+      "date": "2026-12-07",
+      "amount": 1599,
+      "status": "Completed"
+    },
+    {
+      "id": "ORD-1038",
+      "customer": "Advait Nair",
+      "product": "Storage Organizer",
+      "category": "Home",
+      "date": "2026-12-06",
+      "amount": 1199,
+      "status": "Completed"
+    },
+    {
+      "id": "ORD-1037",
+      "customer": "Aisha Ali",
+      "product": "UI Design Basics",
+      "category": "Books",
+      "date": "2026-12-05",
+      "amount": 649,
+      "status": "Processing"
+    }
+  ]
+}

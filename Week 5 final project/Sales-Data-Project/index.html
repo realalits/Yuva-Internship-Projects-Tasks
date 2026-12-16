@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A responsive sales analytics dashboard demo using local JSON data.">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Northstar — Sales Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Northstar dashboard home"><span class="brand-mark" aria-hidden="true">N</span><span>northstar<span class="brand-dot">.</span></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav>
+        <a class="nav-link active" href="#overview" aria-current="page"><span aria-hidden="true">▦</span> Overview</a>
+        <a class="nav-link" href="#orders"><span aria-hidden="true">▤</span> Orders <span class="nav-count">12</span></a>
+        <a class="nav-link" href="#performance"><span aria-hidden="true">◫</span> Analytics</a>
+        <a class="nav-link" href="#categories"><span aria-hidden="true">◉</span> Products</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon" aria-hidden="true">?</span><strong>Need a hand?</strong><p>Visit the help centre for tips and guides.</p><a href="mailto:help@example.com">Get support ↗</a></div>
+        <div class="profile"><div class="avatar" aria-hidden="true">LS</div><div><strong>Workspace Admin</strong><small>Administrator</small></div><span class="profile-more" aria-hidden="true">•••</span></div>
+      </div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions"><span class="live-indicator"><i aria-hidden="true"></i> Demo data</span><button class="icon-button" type="button" aria-label="Notifications">♧<span class="notification-dot"></span></button><div class="top-avatar" aria-label="Signed in as Workspace Admin">LS</div></div>
+      </header>
+
+      <section id="overview" class="page-heading">
+        <div><p class="eyebrow">MONDAY, 15 DECEMBER 2026</p><h1>Good morning, Admin <span aria-hidden="true">✦</span></h1><p class="subheading">Here's what's happening with your store today.</p></div>
+        <button class="primary-button" id="exportBtn" type="button"><span aria-hidden="true">↓</span> Export report</button>
+      </section>
+
+      <div id="loadingMessage" class="notice" role="status">Loading dashboard data…</div>
+      <div id="errorMessage" class="notice error" role="alert" hidden>Could not load data. Run this project using a local web server and try again.</div>
+
+      <section class="kpi-grid" aria-label="Business performance summary">
+        <article class="kpi-card"><div class="kpi-top"><span>Total revenue</span><span class="kpi-icon purple" aria-hidden="true">₹</span></div><strong class="kpi-value" id="revenueValue">—</strong><p class="kpi-foot"><span class="trend positive" id="revenueChange">—</span> <span>vs last month</span></p></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Total orders</span><span class="kpi-icon green" aria-hidden="true">▤</span></div><strong class="kpi-value" id="ordersValue">—</strong><p class="kpi-foot"><span class="trend positive" id="ordersChange">—</span> <span>vs last month</span></p></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Customers</span><span class="kpi-icon orange" aria-hidden="true">♙</span></div><strong class="kpi-value" id="customersValue">—</strong><p class="kpi-foot"><span class="muted-trend">Unique buyers</span></p></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Conversion rate</span><span class="kpi-icon pink" aria-hidden="true">％</span></div><strong class="kpi-value" id="conversionValue">—</strong><p class="kpi-foot"><span class="muted-trend">Store visits to orders</span></p></article>
+      </section>
+
+      <section id="performance" class="analytics-grid" aria-label="Sales analytics">
+        <article class="panel revenue-panel">
+          <div class="panel-heading"><div><h2>Revenue overview</h2><p>Monthly revenue performance</p></div><span class="select-static">Last 6 months⌄</span></div>
+          <div class="chart-legend"><span><i class="legend-dot"></i> Revenue</span><span class="chart-total" id="chartTotal">—</span></div>
+          <div id="revenueChart" class="bar-chart" role="img" aria-label="Monthly revenue bar chart"></div>
+        </article>
+        <article id="categories" class="panel category-panel">
+          <div class="panel-heading"><div><h2>Sales by category</h2><p>Share of total sales</p></div><button class="more-button" type="button" aria-label="More category options">•••</button></div>
+          <div class="donut-wrap"><div id="donutChart" class="donut-chart" role="img" aria-label="Category sales share chart"><div class="donut-hole"><strong>100%</strong><span>Categories</span></div></div></div>
+          <ul id="categoryLegend" class="category-legend" aria-label="Category breakdown"></ul>
+        </article>
+      </section>
+
+      <section id="orders" class="panel orders-panel">
+        <div class="panel-heading orders-heading"><div><h2>Recent orders</h2><p>Track and manage your latest transactions.</p></div><button class="text-button" id="clearFilters" type="button">Reset filters ↺</button></div>
+        <div class="table-toolbar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search orders</span><input id="searchInput" type="search" placeholder="Search orders or customers…" autocomplete="off"></label>
+          <label class="filter-label"><span class="visually-hidden">Filter by category</span><select id="categoryFilter"><option value="">All categories</option></select></label>
+          <label class="filter-label"><span class="visually-hidden">Filter by status</span><select id="statusFilter"><option value="">All statuses</option><option>Completed</option><option>Processing</option><option>Pending</option><option>Cancelled</option></select></label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Recent customer orders with category, date, amount and status</caption>
+            <thead><tr><th scope="col">ORDER ID</th><th scope="col">CUSTOMER</th><th scope="col">PRODUCT</th><th scope="col">DATE</th><th scope="col"><button class="sort-button" id="sortAmount" type="button" aria-label="Sort by amount, currently unsorted">AMOUNT ↕</button></th><th scope="col">STATUS</th></tr></thead>
+            <tbody id="ordersBody"><tr><td colspan="6">Loading orders…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="resultCount" aria-live="polite">Showing 0 orders</span><span class="demo-note">Sample dataset · Not live transactions</span></div>
+      </section>
+      <footer class="footer"><span>© 2026 Northstar Analytics</span><span>Built with HTML, CSS & JavaScript</span></footer>
+    </main>
+  </div>
+</body>
+</html>
